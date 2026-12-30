@@ -2,19 +2,16 @@
 # 日本家宽白名单（Whitelist Mode）
 # ==============================================================
 # 规则说明：
-# 1. 只有写在本文件里的域名，才会走「🇯🇵 日本家宽出口」。
-# 2. 其余所有网站（包括 GitHub、Google、日常开发及各类重要账号）
-#    一律走「🌐 日常代理(原机场)」，绝不触碰 VPN Gate。
-# 3. 每行写一个域名（支持直接粘贴完整网址，会自动提取域名），
-#    以 # 开头的行是注释。默认按主域名及所有子域名匹配（DOMAIN-SUFFIX）。
-#    如需精确匹配或关键词匹配，也可写：
-#      DOMAIN,exact.example.com
-#      DOMAIN-KEYWORD,keyword
-# 4. 修改保存后，双击同目录的「更新白名单.bat」（约 1 秒生效），
-#    然后在 Clash Verge Rev 中点击一次「更新订阅」即可。
+# 1. 写在本文件里的海外域名，默认走「🇯🇵 日本家宽出口」。
+# 2. 国内网站（GEOSITE,cn / GEOIP,CN / +.cn）与局域网一律直连，不受影响。
+# 3. 其余未列出的海外网站走「🌐 日常代理(原机场)」；Steam 游戏下载 CDN、
+#    Windows 更新等大流量服务刻意不列入，避免拖慢 VPN Gate。
+# 4. 每行写一个域名（默认按主域名及子域名匹配 DOMAIN-SUFFIX），
+#    精确匹配可写 DOMAIN,exact.example.com。
+# 5. 在 GitHub 网页端修改并提交本文件，将自动触发刷新并在 30 分钟内同步到所有设备。
 # ==============================================================
 
-# --- IP 纯净度检测与核验站 ---
+# --- 1. IP 纯净度检测与测速 ---
 ippure.com
 ip-api.com
 ping0.cc
@@ -25,21 +22,74 @@ ipapi.co
 123169.xyz
 999831.xyz
 icanhazip.com
+speed.cloudflare.com
+browserleaks.com
+whoer.net
+scamalytics.com
+fast.com
 
-# --- 在下方添加您想走日本家宽的目标站点（一行一个） ---
+# --- 2. 主流 AI 平台 / 编程 / 多模态 ---
+openai.com
+chatgpt.com
+oaistatic.com
+oaiusercontent.com
+sora.com
+claude.ai
+claude.com
+anthropic.com
+x.ai
+grok.com
+deepmind.google
+labs.google
+google.ai
+notebooklm.google
+jules.google
+antigravity.google
+perplexity.ai
+poe.com
+muse.ai
+meta.ai
+mistral.ai
+cohere.com
+groq.com
+together.ai
+replicate.com
+deepl.com
+manus.im
+genspark.ai
+cursor.com
+cursor.sh
+windsurf.com
+codeium.com
+openrouter.ai
+huggingface.co
+hf.co
+civitai.com
+kaggle.com
+v0.dev
+bolt.new
+lovable.dev
+replit.com
+midjourney.com
+suno.com
+suno.ai
+runwayml.com
+elevenlabs.io
+character.ai
+udio.com
+pika.art
+luma.ai
+lumalabs.ai
+klingai.com
+ideogram.ai
+leonardo.ai
+canva.com
+DOMAIN,copilot.microsoft.com
 
-# --- GitHub 全套 ---
-github.com
-github.io
-github.dev
-githubusercontent.com
-githubassets.com
-githubapp.com
-ghcr.io
-
-# --- Google & 谷歌全家桶 ---
+# --- 3. Google 全家桶 & Android / Play ---
 google.com
 google.co.jp
+google.jp
 googleapis.com
 googleusercontent.com
 gstatic.com
@@ -47,6 +97,7 @@ googlevideo.com
 ggpht.com
 gvt1.com
 gvt2.com
+gvt3.com
 g.co
 goo.gl
 gmail.com
@@ -59,51 +110,181 @@ chrome.com
 chromium.org
 recaptcha.net
 google.dev
-google.ai
-deepmind.google
-labs.google
 pki.goog
 1e100.net
 firebaseio.com
+appspot.com
+web.dev
+tensorflow.org
+go.dev
 blogger.com
 blogspot.com
 
-# --- 主流 AI 平台 ---
-# OpenAI / ChatGPT
-openai.com
-chatgpt.com
-oaistatic.com
-oaiusercontent.com
-sora.com
-# Anthropic / Claude
-claude.ai
-claude.com
-anthropic.com
-# xAI / Grok
-x.ai
-grok.com
-# Perplexity / Poe / Muse
-perplexity.ai
-poe.com
-muse.ai
-# AI 编程与 API
-cursor.com
-cursor.sh
-windsurf.com
-codeium.com
-openrouter.ai
-huggingface.co
-hf.co
-mistral.ai
-cohere.com
-# AI 创作与多模态
-midjourney.com
-suno.com
-suno.ai
-runwayml.com
-elevenlabs.io
-character.ai
-meta.ai
-# Microsoft Copilot（精确域名，不影响 Windows 更新）
-DOMAIN,copilot.microsoft.com
-speed.cloudflare.com
+# --- 4. GitHub & 开发者 / 开源 / 云平台 / 协作 ---
+github.com
+github.io
+github.dev
+githubusercontent.com
+githubassets.com
+githubapp.com
+ghcr.io
+githubstatus.com
+githubcopilot.com
+gitlab.com
+bitbucket.org
+stackoverflow.com
+stackexchange.com
+npmjs.com
+npmjs.org
+pypi.org
+pythonhosted.org
+crates.io
+docker.com
+docker.io
+vercel.com
+vercel.app
+netlify.com
+netlify.app
+cloudflare.com
+pages.dev
+workers.dev
+jetbrains.com
+visualstudio.com
+vscode.dev
+notion.so
+notion.site
+figma.com
+linear.app
+postman.com
+
+# --- 5. 海外社交 / 社区 / 即时通讯 ---
+x.com
+twitter.com
+twimg.com
+t.co
+reddit.com
+redd.it
+redditmedia.com
+redditstatic.com
+discord.com
+discord.gg
+discordapp.com
+discordapp.net
+telegram.org
+t.me
+telegra.ph
+instagram.com
+cdninstagram.com
+facebook.com
+fbcdn.net
+threads.net
+whatsapp.com
+whatsapp.net
+line.me
+line-scdn.net
+quora.com
+medium.com
+substack.com
+pinterest.com
+pinimg.com
+tumblr.com
+bsky.app
+mastodon.social
+linkedin.com
+licdn.com
+twitch.tv
+ttvnw.net
+jtvnw.net
+
+# --- 6. 海外流媒体 / 音乐 / 日区 ACG & 漫画 ---
+netflix.com
+nflxvideo.net
+nflximg.net
+nflxso.net
+nflxext.com
+spotify.com
+scdn.co
+disneyplus.com
+bamgrid.com
+primevideo.com
+hulu.com
+crunchyroll.com
+nicovideo.jp
+nimg.jp
+abema.tv
+abema.io
+dmm.com
+dmm.co.jp
+pixiv.net
+pximg.net
+fanbox.cc
+booth.pm
+skeb.jp
+syosetu.com
+kakuyomu.jp
+bilibili.tv
+bahamut.com.tw
+gamer.com.tw
+bangumi.tv
+bgm.tv
+myanimelist.net
+anilist.co
+vndb.org
+mangadex.org
+
+# --- 7. 海外游戏社区 / Mod / 主机商店 ---
+steamcommunity.com
+itch.io
+nexusmods.com
+curseforge.com
+modrinth.com
+epicgames.com
+riotgames.com
+nintendo.co.jp
+nintendo.com
+playstation.com
+sonyentertainmentnetwork.com
+roblox.com
+
+# --- 8. 学术论文 / 百科 / 国际新闻 / 网盘邮箱 ---
+wikipedia.org
+wikimedia.org
+wiktionary.org
+arxiv.org
+ieee.org
+sciencedirect.com
+springer.com
+nature.com
+science.org
+wiley.com
+acm.org
+researchgate.net
+semanticscholar.org
+orcid.org
+nih.gov
+biorxiv.org
+medrxiv.org
+overleaf.com
+zotero.org
+wolframalpha.com
+archive.org
+bbc.com
+bbc.co.uk
+reuters.com
+nytimes.com
+theguardian.com
+bloomberg.com
+wsj.com
+economist.com
+apnews.com
+nhk.or.jp
+yahoo.co.jp
+yimg.jp
+amazon.co.jp
+amazon.com
+rakuten.co.jp
+dropbox.com
+mega.nz
+proton.me
+protonmail.com
+duckduckgo.com
