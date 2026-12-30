@@ -574,7 +574,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Cloud refresh for JP residential VPN Gate pool")
     ap.add_argument("--mihomo", required=True, help="Path to Mihomo binary")
     ap.add_argument("--out-dir", default="./out", help="Output directory")
-    ap.add_argument("--top-n", type=int, default=24, help="Candidate count")
+    ap.add_argument("--top-n", type=int, default=32, help="Candidate count")
     ap.add_argument("--max-workers", type=int, default=8, help="Concurrent probe workers")
     args = ap.parse_args()
 
