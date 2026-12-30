@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: refresh-jp-pool
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   refresh:
@@ -52,7 +52,7 @@ jobs:
 
       - name: Fetch & IPPure-grade JP residential nodes
         run: |
-          python3 cloud_refresh.py --mihomo "$HOME/.local/mihomo/mihomo" --out-dir /tmp/pool-out
+          python3 cloud_refresh.py --mihomo "$HOME/.local/mihomo/mihomo" --out-dir /tmp/pool-out --top-n 32
 
       - name: Publish outputs to orphan pool branch
         env:
