@@ -1,0 +1,109 @@
+# ==============================================================
+# 日本家宽白名单（Whitelist Mode）
+# ==============================================================
+# 规则说明：
+# 1. 只有写在本文件里的域名，才会走「🇯🇵 日本家宽出口」。
+# 2. 其余所有网站（包括 GitHub、Google、日常开发及各类重要账号）
+#    一律走「🌐 日常代理(原机场)」，绝不触碰 VPN Gate。
+# 3. 每行写一个域名（支持直接粘贴完整网址，会自动提取域名），
+#    以 # 开头的行是注释。默认按主域名及所有子域名匹配（DOMAIN-SUFFIX）。
+#    如需精确匹配或关键词匹配，也可写：
+#      DOMAIN,exact.example.com
+#      DOMAIN-KEYWORD,keyword
+# 4. 修改保存后，双击同目录的「更新白名单.bat」（约 1 秒生效），
+#    然后在 Clash Verge Rev 中点击一次「更新订阅」即可。
+# ==============================================================
+
+# --- IP 纯净度检测与核验站 ---
+ippure.com
+ip-api.com
+ping0.cc
+ip.sb
+ipify.org
+ipinfo.io
+ipapi.co
+123169.xyz
+999831.xyz
+icanhazip.com
+
+# --- 在下方添加您想走日本家宽的目标站点（一行一个） ---
+
+# --- GitHub 全套 ---
+github.com
+github.io
+github.dev
+githubusercontent.com
+githubassets.com
+githubapp.com
+ghcr.io
+
+# --- Google & 谷歌全家桶 ---
+google.com
+google.co.jp
+googleapis.com
+googleusercontent.com
+gstatic.com
+googlevideo.com
+ggpht.com
+gvt1.com
+gvt2.com
+g.co
+goo.gl
+gmail.com
+youtube.com
+youtu.be
+ytimg.com
+withgoogle.com
+android.com
+chrome.com
+chromium.org
+recaptcha.net
+google.dev
+google.ai
+deepmind.google
+labs.google
+pki.goog
+1e100.net
+firebaseio.com
+blogger.com
+blogspot.com
+
+# --- 主流 AI 平台 ---
+# OpenAI / ChatGPT
+openai.com
+chatgpt.com
+oaistatic.com
+oaiusercontent.com
+sora.com
+# Anthropic / Claude
+claude.ai
+claude.com
+anthropic.com
+# xAI / Grok
+x.ai
+grok.com
+# Perplexity / Poe / Muse
+perplexity.ai
+poe.com
+muse.ai
+# AI 编程与 API
+cursor.com
+cursor.sh
+windsurf.com
+codeium.com
+openrouter.ai
+huggingface.co
+hf.co
+mistral.ai
+cohere.com
+# AI 创作与多模态
+midjourney.com
+suno.com
+suno.ai
+runwayml.com
+elevenlabs.io
+character.ai
+meta.ai
+# Microsoft Copilot（精确域名，不影响 Windows 更新）
+DOMAIN,copilot.microsoft.com
+speed.cloudflare.com
