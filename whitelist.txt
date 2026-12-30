@@ -119,6 +119,22 @@ tensorflow.org
 go.dev
 blogger.com
 blogspot.com
+# Google Play 全套检测 / 分发 / DRM / 支付校验
+xn--ngstr-lra8j.com
+googleplay.com
+gvt0.com
+googlezip.net
+googleapis.dev
+app-measurement.com
+firebaseapp.com
+crashlytics.com
+google-analytics.com
+googletagmanager.com
+widevine.com
+paypal.com
+paypalobjects.com
+stripe.com
+stripe.network
 
 # --- 4. GitHub & 开发者 / 开源 / 云平台 / 协作 ---
 github.com
@@ -305,3 +321,61 @@ mega.nz
 proton.me
 protonmail.com
 duckduckgo.com
+
+# --- 9. 日本主流购物 / 二手 / 二次元周边 / 票务 / 转运 ---
+# 乐天系补充（主站 amazon.co.jp / rakuten.co.jp / yahoo.co.jp 已在上方）
+rakuten.ne.jp
+rakuten-static.com
+rakuten-it.com
+r10s.jp
+# 煤炉 Mercari
+mercari.com
+mercari.jp
+mercdn.net
+mercariapp.com
+# 支付 / 综合百货 / 家电 / 服饰 / 图书
+paypay.ne.jp
+yodobashi.com
+biccamera.com
+zozo.jp
+zozotown.com
+uniqlo.com
+gu-global.com
+muji.com
+muji.net
+qoo10.jp
+kakaku.com
+lohaco.jp
+askul.co.jp
+omni7.jp
+aeon.com
+aeon.jp
+costco.co.jp
+nitori-net.jp
+kinokuniya.co.jp
+honto.jp
+bookwalker.jp
+# 二次元 / 手办 / 同人 / 周边
+amiami.jp
+amiami.com
+suruga-ya.jp
+suruga-ya.com
+animate-onlineshop.jp
+melonbooks.co.jp
+toranoana.jp
+mandarake.co.jp
+goodsmile.info
+goodsmile.com
+goodsmileshop.com
+p-bandai.jp
+pokemoncenter-online.com
+lashinbang.com
+# 日淘转运 / 代购
+buyee.jp
+tenso.com
+fromjapan.co.jp
+zenmarket.jp
+# 日本票务
+eplus.jp
+pia.jp
+l-tike.com
