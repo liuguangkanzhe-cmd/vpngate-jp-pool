@@ -47,7 +47,8 @@ jobs:
           rm -f /tmp/mihomo.gz
 
       - name: Verify Mihomo
-        run: "$HOME/.local/mihomo/mihomo" -v
+        run: |
+          "$HOME/.local/mihomo/mihomo" -v
 
       - name: Fetch & IPPure-grade JP residential nodes
         run: |
