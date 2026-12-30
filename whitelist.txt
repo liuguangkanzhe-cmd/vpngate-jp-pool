@@ -282,6 +282,23 @@ yahoo.co.jp
 yimg.jp
 amazon.co.jp
 amazon.com
+amazon.co.uk
+amazon.de
+amazon.sg
+amzn.to
+media-amazon.com
+images-amazon.com
+ssl-images-amazon.com
+audible.com
+audible.co.jp
+# AWS 云服务（刻意排除通用 cloudfront.net 大流量 CDN）
+amazonaws.com
+awsstatic.com
+awsapps.com
+aws.dev
+aws.training
+amazon.dev
+a2z.com
 rakuten.co.jp
 dropbox.com
 mega.nz
