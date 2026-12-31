@@ -42,7 +42,6 @@ labs.google
 google.ai
 notebooklm.google
 jules.google
-antigravity.google
 perplexity.ai
 poe.com
 muse.ai
@@ -88,7 +87,7 @@ DOMAIN,copilot.microsoft.com
 google.com
 google.co.jp
 google.jp
-googleapis.com
+# Antigravity IDE 及 googleapis.com (gRPC/API 长连接) 改走独享 AWS 东京高速节点，避免免费 OpenVPN 断流
 googleusercontent.com
 gstatic.com
 ggpht.com
@@ -116,7 +115,6 @@ blogspot.com
 # Google Play 全套检测 / 支付校验（APK/视频大流量 CDN 如 gvt0-3/googlezip/googlevideo 走 AWS 东京高速）
 xn--ngstr-lra8j.com
 googleplay.com
-googleapis.dev
 app-measurement.com
 firebaseapp.com
 crashlytics.com
