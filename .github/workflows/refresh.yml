@@ -10,6 +10,9 @@ on:
       - 'whitelist.txt'
       - 'cloud_refresh.py'
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
 permissions:
   contents: write
 
@@ -50,9 +53,17 @@ jobs:
         run: |
           "$HOME/.local/mihomo/mihomo" -v
 
+      - name: Fetch previous pool snapshot
+        run: |
+          mkdir -p /tmp/prev-pool
+          if git fetch --depth=1 origin pool 2>/dev/null; then
+            git show FETCH_HEAD:jp-nodes.yaml > /tmp/prev-pool/jp-nodes.yaml 2>/dev/null || true
+            git show FETCH_HEAD:report.json > /tmp/prev-pool/report.json 2>/dev/null || true
+          fi
+
       - name: Fetch & IPPure-grade JP residential nodes
         run: |
-          python3 cloud_refresh.py --mihomo "$HOME/.local/mihomo/mihomo" --out-dir /tmp/pool-out --top-n 32
+          python3 cloud_refresh.py --mihomo "$HOME/.local/mihomo/mihomo" --out-dir /tmp/pool-out --prev-pool-dir /tmp/prev-pool --top-n 32
 
       - name: Publish outputs to orphan pool branch
         env:

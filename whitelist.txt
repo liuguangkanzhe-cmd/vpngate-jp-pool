@@ -11,7 +11,7 @@
 # 5. 在 GitHub 网页端修改并提交本文件，将自动触发刷新并在 30 分钟内同步到所有设备。
 # ==============================================================
 
-# --- 1. IP 纯净度检测与测速 ---
+# --- 1. IP 纯净度检测（测速站点走 AWS 东京高速，不列入） ---
 ippure.com
 ip-api.com
 ping0.cc
@@ -22,11 +22,9 @@ ipapi.co
 123169.xyz
 999831.xyz
 icanhazip.com
-speed.cloudflare.com
 browserleaks.com
 whoer.net
 scamalytics.com
-fast.com
 
 # --- 2. 主流 AI 平台 / 编程 / 多模态 ---
 openai.com
@@ -93,11 +91,7 @@ google.jp
 googleapis.com
 googleusercontent.com
 gstatic.com
-googlevideo.com
 ggpht.com
-gvt1.com
-gvt2.com
-gvt3.com
 g.co
 goo.gl
 gmail.com
@@ -119,11 +113,9 @@ tensorflow.org
 go.dev
 blogger.com
 blogspot.com
-# Google Play 全套检测 / 分发 / DRM / 支付校验
+# Google Play 全套检测 / 支付校验（APK/视频大流量 CDN 如 gvt0-3/googlezip/googlevideo 走 AWS 东京高速）
 xn--ngstr-lra8j.com
 googleplay.com
-gvt0.com
-googlezip.net
 googleapis.dev
 app-measurement.com
 firebaseapp.com
@@ -136,27 +128,9 @@ paypalobjects.com
 stripe.com
 stripe.network
 
-# --- 4. GitHub & 开发者 / 开源 / 云平台 / 协作 ---
-github.com
-github.io
-github.dev
-githubusercontent.com
-githubassets.com
-githubapp.com
-ghcr.io
-githubstatus.com
-githubcopilot.com
-gitlab.com
-bitbucket.org
+# --- 4. 开发者工具 / 协作（GitHub 及 npm/pypi/docker 等大流量包源走 AWS 东京高速） ---
 stackoverflow.com
 stackexchange.com
-npmjs.com
-npmjs.org
-pypi.org
-pythonhosted.org
-crates.io
-docker.com
-docker.io
 vercel.com
 vercel.app
 netlify.com

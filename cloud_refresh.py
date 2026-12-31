@@ -468,13 +468,46 @@ def _probe_nodes(
                 proc.kill()
 
 
+def _extract_server_port(block: str) -> tuple[str, str]:
+    srv = ""
+    port = ""
+    for line in block.splitlines():
+        m_s = re.match(r"^\s*server:\s*(.+?)\s*$", line)
+        if m_s and not srv:
+            srv = _strip_quotes(m_s.group(1)).lower()
+        m_p = re.match(r"^\s*port:\s*(\d+)\s*$", line)
+        if m_p and not port:
+            port = m_p.group(1)
+        if srv and port:
+            break
+    return srv, port
+
+
 def _grade_and_rename(results: list[dict]) -> tuple[list[dict], int, int]:
     res_only = [r for r in results if r["isResidential"]]
     pool = res_only if res_only else list(results)
-    pool.sort(key=lambda r: (r["isBroadcast"], r["fraudScore"], r["rtt_ms"]))
+
+    # Prune sluggish crawlers (>3.8s RTT) when enough faster nodes are available
+    fast_pool = [r for r in pool if r["rtt_ms"] <= 3800]
+    if len(fast_pool) >= 6:
+        pool = fast_pool
+
+    def _sort_key(r: dict) -> tuple:
+        is_native = not r["isBroadcast"]
+        fs = r["fraudScore"]
+        if is_native and r["isResidential"] and fs <= 15:
+            tier = 0
+        elif fs <= 30:
+            tier = 1
+        else:
+            tier = 2
+        return (tier, r["isBroadcast"], r["rtt_ms"] // 450, fs, r["rtt_ms"])
+
+    pool.sort(key=_sort_key)
 
     under_50 = [r for r in pool if r["fraudScore"] <= 50]
     selected = under_50 if len(under_50) >= 5 else pool
+    selected = selected[:15]
 
     used_names: set[str] = set()
     graded: list[dict] = []
@@ -573,10 +606,66 @@ def _validate_outputs(mihomo_exe: Path, out_dir: Path, work_dir: Path) -> None:
     log("Mihomo -t validation PASSED for jp-nodes.yaml and whitelist-rules.yaml")
 
 
+def _try_fallback_prev_pool(
+    mihomo_exe: Path,
+    out_dir: Path,
+    work_dir: Path,
+    prev_dir: Path | None,
+    wl_payload: list[str],
+    reason: str,
+) -> bool:
+    if prev_dir is None or not prev_dir.is_dir():
+        return False
+    prev_jp = prev_dir / "jp-nodes.yaml"
+    if not prev_jp.is_file():
+        return False
+    txt = _read_text_safe(prev_jp)
+    if "proxies:" not in txt:
+        return False
+    prev_blocks = parse_proxy_blocks(txt)
+    if not prev_blocks:
+        return False
+
+    log(f"WARN: {reason}; falling back to previous pool ({len(prev_blocks)} nodes) and updating whitelist only")
+    (out_dir / "jp-nodes.yaml").write_text(txt if txt.endswith("\n") else txt + "\n", encoding="utf-8", newline="\n")
+    (out_dir / "whitelist-rules.yaml").write_text(render_whitelist_yaml(wl_payload), encoding="utf-8", newline="\n")
+
+    prev_report: dict = {}
+    prev_report_path = prev_dir / "report.json"
+    if prev_report_path.is_file():
+        try:
+            prev_report = json.loads(prev_report_path.read_text(encoding="utf-8"))
+        except Exception:
+            prev_report = {}
+
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    now_cst = now_utc + datetime.timedelta(hours=8)
+    counts = dict(prev_report.get("counts", {}))
+    counts["whitelist_rules"] = len(wl_payload)
+    counts.setdefault("kept", len(prev_blocks))
+    report = {
+        "updated_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated_at_cst": now_cst.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
+        "fallback_reused_prev_pool": True,
+        "fallback_reason": reason,
+        "counts": counts,
+        "nodes": prev_report.get("nodes", []),
+    }
+    (out_dir / "report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    _validate_outputs(mihomo_exe, out_dir, work_dir)
+    log("SUCCESS (fallback): preserved previous jp-nodes.yaml and validated fresh whitelist-rules.yaml")
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Cloud refresh for JP residential VPN Gate pool")
     ap.add_argument("--mihomo", required=True, help="Path to Mihomo binary")
     ap.add_argument("--out-dir", default="./out", help="Output directory")
+    ap.add_argument("--prev-pool-dir", default="", help="Optional dir with previous jp-nodes.yaml/report.json")
     ap.add_argument("--top-n", type=int, default=32, help="Candidate count")
     ap.add_argument("--max-workers", type=int, default=8, help="Concurrent probe workers")
     args = ap.parse_args()
@@ -588,6 +677,7 @@ def main() -> int:
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    prev_dir = Path(args.prev_pool_dir) if args.prev_pool_dir else None
 
     wl_payload = load_whitelist_payload()
     log(f"Loaded whitelist.txt: {len(wl_payload)} domain rule entries")
@@ -595,20 +685,58 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="vpngate-jp-cloud-") as tmp:
         work_dir = Path(tmp)
         pool_file = work_dir / "pool-jp.yaml"
-        summary = _fetch_candidates(pool_file, args.top_n)
-        pool_info = summary.get("pool", {})
-        log(
-            f"build_clash.py OK: candidates={pool_info.get('total')}, "
-            f"main={pool_info.get('main')}, spare={pool_info.get('spare_topped_up')}"
-        )
+        proxies: list[tuple[str, str]] = []
+        try:
+            summary = _fetch_candidates(pool_file, args.top_n)
+            pool_info = summary.get("pool", {})
+            log(
+                f"build_clash.py OK: candidates={pool_info.get('total')}, "
+                f"main={pool_info.get('main')}, spare={pool_info.get('spare_topped_up')}"
+            )
+            proxies = parse_proxy_blocks(_read_text_safe(pool_file))
+        except Exception as exc:
+            if _try_fallback_prev_pool(mihomo_exe, out_dir, work_dir, prev_dir, wl_payload, f"candidate fetch failed: {exc}"):
+                return 0
+            log(f"ERROR: candidate fetch failed and no previous pool available: {exc}")
+            return 1
 
-        proxies = parse_proxy_blocks(_read_text_safe(pool_file))
+        # Carry forward up to 12 previous nodes not already in candidates
+        if prev_dir is not None and (prev_dir / "jp-nodes.yaml").is_file():
+            try:
+                prev_blocks = parse_proxy_blocks(_read_text_safe(prev_dir / "jp-nodes.yaml"))
+                seen_sp = {_extract_server_port(blk) for _, blk in proxies}
+                carried = 0
+                for name, blk in prev_blocks:
+                    sp = _extract_server_port(blk)
+                    if not sp[0] or not sp[1] or sp in seen_sp:
+                        continue
+                    seen_sp.add(sp)
+                    proxies.append((name, blk))
+                    carried += 1
+                    if carried >= 12:
+                        break
+                if carried:
+                    log(f"Carried forward {carried} previous nodes for re-probe (total candidates={len(proxies)})")
+            except Exception as exc:
+                log(f"WARN: failed to read previous pool for carry-forward: {exc}")
+
         if not proxies:
+            if _try_fallback_prev_pool(mihomo_exe, out_dir, work_dir, prev_dir, wl_payload, "no proxy entries extracted"):
+                return 0
             log("ERROR: no proxy entries extracted from pool-jp.yaml")
             return 1
 
-        live_results = _probe_nodes(mihomo_exe, work_dir, proxies, args.max_workers)
+        try:
+            live_results = _probe_nodes(mihomo_exe, work_dir, proxies, args.max_workers)
+        except Exception as exc:
+            if _try_fallback_prev_pool(mihomo_exe, out_dir, work_dir, prev_dir, wl_payload, f"probe failed: {exc}"):
+                return 0
+            log(f"ERROR: probe failed and no previous pool available: {exc}")
+            return 1
+
         if not live_results:
+            if _try_fallback_prev_pool(mihomo_exe, out_dir, work_dir, prev_dir, wl_payload, "0 live JP nodes responded via IPPure"):
+                return 0
             log("ERROR: 0 live JP nodes responded via IPPure")
             return 1
 
