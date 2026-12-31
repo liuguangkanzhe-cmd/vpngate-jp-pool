@@ -1,353 +1,106 @@
 # ==============================================================
-# 日本家宽白名单（Whitelist Mode）
+# 日本家宽精简白名单（仅保留严格拦截机房 IP / 强风控站点）
 # ==============================================================
 # 规则说明：
-# 1. 写在本文件里的海外域名，默认走「🇯🇵 日本家宽出口」。
-# 2. 国内网站（GEOSITE,cn / GEOIP,CN / +.cn）与局域网一律直连，不受影响。
-# 3. 其余未列出的海外网站走「🌐 日常代理(原机场)」；Steam 游戏下载 CDN、
-#    Windows 更新等大流量服务刻意不列入，避免拖慢 VPN Gate。
-# 4. 每行写一个域名（默认按主域名及子域名匹配 DOMAIN-SUFFIX），
-#    精确匹配可写 DOMAIN,exact.example.com。
-# 5. 在 GitHub 网页端修改并提交本文件，将自动触发刷新并在 30 分钟内同步到所有设备。
+# 1. 仅严格校验住宅 IP 或强风控的海外站点走「🇯🇵 日本家宽出口」。
+# 2. 其余所有海外站点（Google 搜索、YouTube、Gmail、Antigravity、
+#    GitHub、X、Discord、Telegram、学术论文、开发者工具、测速等）
+#    全部走 103 Mbps 独享 AWS 东京高速节点，杜绝免费 OpenVPN 抖动与超时。
+# 3. 国内网站与校园网（edu.cn）一律直连。
 # ==============================================================
 
-# --- 1. IP 纯净度检测（测速站点走 AWS 东京高速，不列入） ---
+# --- 1. IP 纯净度与防泄露检测 ---
 ippure.com
-ip-api.com
 ping0.cc
-ip.sb
-ipify.org
+scamalytics.com
+whoer.net
+browserleaks.com
 ipinfo.io
+ip.sb
+ip-api.com
 ipapi.co
+ipify.org
+icanhazip.com
 123169.xyz
 999831.xyz
-icanhazip.com
-browserleaks.com
-whoer.net
-scamalytics.com
 
-# --- 2. 主流 AI 平台 / 编程 / 多模态 ---
+# --- 2. 极严防机房 IP 的 AI 平台 ---
+claude.ai
+claude.com
+anthropic.com
 openai.com
 chatgpt.com
 oaistatic.com
 oaiusercontent.com
 sora.com
-claude.ai
-claude.com
-anthropic.com
-x.ai
-grok.com
+DOMAIN,gemini.google.com
+DOMAIN,aistudio.google.com
 deepmind.google
 labs.google
 google.ai
 notebooklm.google
-jules.google
+grok.com
+x.ai
 perplexity.ai
 poe.com
-muse.ai
-meta.ai
-mistral.ai
-cohere.com
-groq.com
-together.ai
-replicate.com
-deepl.com
-manus.im
-genspark.ai
-cursor.com
-cursor.sh
-windsurf.com
-codeium.com
-openrouter.ai
-huggingface.co
-hf.co
-civitai.com
-kaggle.com
-v0.dev
-bolt.new
-lovable.dev
-replit.com
 midjourney.com
 suno.com
 suno.ai
-runwayml.com
 elevenlabs.io
-character.ai
-udio.com
-pika.art
-luma.ai
-lumalabs.ai
-klingai.com
-ideogram.ai
-leonardo.ai
-canva.com
-DOMAIN,copilot.microsoft.com
 
-# --- 3. Google 全家桶 & Android / Play ---
-google.com
-google.co.jp
-google.jp
-# Antigravity IDE 及 googleapis.com (gRPC/API 长连接) 改走独享 AWS 东京高速节点，避免免费 OpenVPN 断流
-googleusercontent.com
-gstatic.com
-ggpht.com
-g.co
-goo.gl
-gmail.com
-youtube.com
-youtu.be
-ytimg.com
-withgoogle.com
-android.com
-chrome.com
-chromium.org
-recaptcha.net
-google.dev
-pki.goog
-1e100.net
-firebaseio.com
-appspot.com
-web.dev
-tensorflow.org
-go.dev
-blogger.com
-blogspot.com
-# Google Play 全套检测 / 支付校验（APK/视频大流量 CDN 如 gvt0-3/googlezip/googlevideo 走 AWS 东京高速）
-xn--ngstr-lra8j.com
+# --- 3. Google Play 商店与支付校验（普通 Google/YouTube 走 AWS 东京） ---
+DOMAIN,play.google.com
+DOMAIN,pay.google.com
+DOMAIN,payments.google.com
+DOMAIN,android.clients.google.com
 googleplay.com
-app-measurement.com
-firebaseapp.com
-crashlytics.com
-google-analytics.com
-googletagmanager.com
+xn--ngstr-lra8j.com
 widevine.com
-paypal.com
-paypalobjects.com
-stripe.com
-stripe.network
 
-# --- 4. 开发者工具 / 协作（GitHub 及 npm/pypi/docker 等大流量包源走 AWS 东京高速） ---
-stackoverflow.com
-stackexchange.com
-vercel.com
-vercel.app
-netlify.com
-netlify.app
-cloudflare.com
-pages.dev
-workers.dev
-jetbrains.com
-visualstudio.com
-vscode.dev
-notion.so
-notion.site
-figma.com
-linear.app
-postman.com
-
-# --- 5. 海外社交 / 社区 / 即时通讯 ---
-x.com
-twitter.com
-twimg.com
-t.co
+# --- 4. 明确封禁机房 IP 的社区与日区锁区流媒体 ---
 reddit.com
 redd.it
 redditmedia.com
 redditstatic.com
-discord.com
-discord.gg
-discordapp.com
-discordapp.net
-telegram.org
-t.me
-telegra.ph
-instagram.com
-cdninstagram.com
-facebook.com
-fbcdn.net
-threads.net
-whatsapp.com
-whatsapp.net
-line.me
-line-scdn.net
-quora.com
-medium.com
-substack.com
-pinterest.com
-pinimg.com
-tumblr.com
-bsky.app
-mastodon.social
-linkedin.com
-licdn.com
-twitch.tv
-ttvnw.net
-jtvnw.net
-
-# --- 6. 海外流媒体 / 音乐 / 日区 ACG & 漫画 ---
 netflix.com
 nflxvideo.net
 nflximg.net
 nflxso.net
 nflxext.com
-spotify.com
-scdn.co
 disneyplus.com
 bamgrid.com
-primevideo.com
 hulu.com
-crunchyroll.com
-nicovideo.jp
-nimg.jp
 abema.tv
 abema.io
 dmm.com
 dmm.co.jp
-pixiv.net
-pximg.net
-fanbox.cc
-booth.pm
-skeb.jp
-syosetu.com
-kakuyomu.jp
-bilibili.tv
-bahamut.com.tw
-gamer.com.tw
-bangumi.tv
-bgm.tv
-myanimelist.net
-anilist.co
-vndb.org
-mangadex.org
+nicovideo.jp
+nimg.jp
 
-# --- 7. 海外游戏社区 / Mod / 主机商店 ---
-steamcommunity.com
-itch.io
-nexusmods.com
-curseforge.com
-modrinth.com
-epicgames.com
-riotgames.com
-nintendo.co.jp
-nintendo.com
-playstation.com
-sonyentertainmentnetwork.com
-roblox.com
-
-# --- 8. 学术论文 / 百科 / 国际新闻 / 网盘邮箱 ---
-wikipedia.org
-wikimedia.org
-wiktionary.org
-arxiv.org
-ieee.org
-sciencedirect.com
-springer.com
-nature.com
-science.org
-wiley.com
-acm.org
-researchgate.net
-semanticscholar.org
-orcid.org
-nih.gov
-biorxiv.org
-medrxiv.org
-overleaf.com
-zotero.org
-wolframalpha.com
-archive.org
-bbc.com
-bbc.co.uk
-reuters.com
-nytimes.com
-theguardian.com
-bloomberg.com
-wsj.com
-economist.com
-apnews.com
-nhk.or.jp
-yahoo.co.jp
-yimg.jp
-amazon.co.jp
-amazon.com
-amazon.co.uk
-amazon.de
-amazon.sg
-amzn.to
-media-amazon.com
-images-amazon.com
-ssl-images-amazon.com
-audible.com
-audible.co.jp
-# AWS 云服务（刻意排除通用 cloudfront.net 大流量 CDN）
-amazonaws.com
-awsstatic.com
-awsapps.com
-aws.dev
-aws.training
-amazon.dev
-a2z.com
-rakuten.co.jp
-dropbox.com
-mega.nz
-proton.me
-protonmail.com
-duckduckgo.com
-
-# --- 9. 日本主流购物 / 二手 / 二次元周边 / 票务 / 转运 ---
-# 乐天系补充（主站 amazon.co.jp / rakuten.co.jp / yahoo.co.jp 已在上方）
-rakuten.ne.jp
-rakuten-static.com
-rakuten-it.com
-r10s.jp
-# 煤炉 Mercari
+# --- 5. 日本强风控购物 / 二手 / 票务 ---
 mercari.com
 mercari.jp
 mercdn.net
 mercariapp.com
-# 支付 / 综合百货 / 家电 / 服饰 / 图书
-paypay.ne.jp
-yodobashi.com
-biccamera.com
-zozo.jp
-zozotown.com
-uniqlo.com
-gu-global.com
-muji.com
-muji.net
-qoo10.jp
-kakaku.com
-lohaco.jp
-askul.co.jp
-omni7.jp
-aeon.com
-aeon.jp
-costco.co.jp
-nitori-net.jp
-kinokuniya.co.jp
-honto.jp
-bookwalker.jp
-# 二次元 / 手办 / 同人 / 周边
-amiami.jp
-amiami.com
-suruga-ya.jp
-suruga-ya.com
-animate-onlineshop.jp
-melonbooks.co.jp
-toranoana.jp
-mandarake.co.jp
-goodsmile.info
-goodsmile.com
-goodsmileshop.com
-p-bandai.jp
-pokemoncenter-online.com
-lashinbang.com
-# 日淘转运 / 代购
-buyee.jp
-tenso.com
-fromjapan.co.jp
-zenmarket.jp
-# 日本票务
 eplus.jp
 pia.jp
 l-tike.com
+amazon.co.jp
+rakuten.co.jp
+rakuten.ne.jp
+yahoo.co.jp
+paypay.ne.jp
+p-bandai.jp
+pokemoncenter-online.com
+zozo.jp
+zozotown.com
+yodobashi.com
+biccamera.com
+animate-onlineshop.jp
+suruga-ya.jp
+amiami.jp
+melonbooks.co.jp
+toranoana.jp
+mandarake.co.jp
+buyee.jp
+tenso.com
