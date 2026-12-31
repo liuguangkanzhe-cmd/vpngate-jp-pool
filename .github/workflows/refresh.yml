@@ -15,6 +15,7 @@ env:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: refresh-jp-pool
@@ -79,3 +80,17 @@ jobs:
           git add jp-nodes.yaml whitelist-rules.yaml report.json
           git commit -m "chore: refresh JP residential pool $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/pool
+
+      - name: Prevent 60-day cron auto-disable
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/refresh.yml/enable" >/dev/null 2>&1 || true
+          if [ "$(date -u +%d-%H)" = "01-00" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            date -u +"%Y-%m-%dT%H:%M:%SZ" > .keepalive
+            git add .keepalive
+            git commit -m "chore: monthly cron keepalive [skip ci]" && git push origin HEAD:main || true
+          fi
