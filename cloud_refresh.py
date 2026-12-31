@@ -21,6 +21,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -515,6 +516,8 @@ def _validate_outputs(mihomo_exe: Path, out_dir: Path, work_dir: Path) -> None:
     jp_path = out_dir / "jp-nodes.yaml"
     wl_path = out_dir / "whitelist-rules.yaml"
     val_cfg = work_dir / "validate-outputs.yaml"
+    shutil.copy2(jp_path, work_dir / "jp-nodes.yaml")
+    shutil.copy2(wl_path, work_dir / "whitelist-rules.yaml")
     cfg_text = (
         "mixed-port: 17899\n"
         "mode: rule\n"
@@ -535,7 +538,7 @@ def _validate_outputs(mihomo_exe: Path, out_dir: Path, work_dir: Path) -> None:
         "proxy-providers:\n"
         "  jp_residential:\n"
         "    type: file\n"
-        f"    path: {yaml_quote(str(jp_path.resolve()))}\n"
+        "    path: ./jp-nodes.yaml\n"
         "    override:\n"
         f"      dialer-proxy: {GROUP_FRONT}\n"
         "rule-providers:\n"
@@ -543,7 +546,7 @@ def _validate_outputs(mihomo_exe: Path, out_dir: Path, work_dir: Path) -> None:
         "    type: file\n"
         "    behavior: domain\n"
         "    format: yaml\n"
-        f"    path: {yaml_quote(str(wl_path.resolve()))}\n"
+        "    path: ./whitelist-rules.yaml\n"
         "proxy-groups:\n"
         f"  - name: {GROUP_FRONT}\n"
         "    type: select\n"
