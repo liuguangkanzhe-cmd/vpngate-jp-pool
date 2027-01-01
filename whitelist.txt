@@ -104,3 +104,18 @@ toranoana.jp
 mandarake.co.jp
 buyee.jp
 tenso.com
+
+# --- 6. AWS 控制台 / 注册 / Bedrock / 绑卡校验 ---
+amazon.com
+amazonaws.com
+awsstatic.com
+awsapps.com
+awswaf.com
+aws.dev
+aws.training
+amazon.dev
+a2z.com
+aws-border.com
+amazonpay.com
+cardinalcommerce.com
+mastercard.com
