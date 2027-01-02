@@ -47,6 +47,26 @@ midjourney.com
 suno.com
 suno.ai
 elevenlabs.io
+# ChatGPT 手机 App 辅助域名（登录验证 / 功能开关 / 错误上报，出口 IP 必须与主域名一致）
+auth0.com
+statsig.com
+statsigapi.net
+featureassets.org
+prodregistryv2.org
+browser-intake-datadoghq.com
+o33249.ingest.sentry.io
+o33249.ingest.us.sentry.io
+openaiapi-site.azureedge.net
+# 更多严防机房 IP 的 AI 平台 / Grok 相关
+x.com
+mistral.ai
+character.ai
+copilot.microsoft.com
+meta.ai
+cohere.com
+stability.ai
+runwayml.com
+lumalabs.ai
 
 # --- 3. Google Play 商店与支付校验（普通 Google/YouTube 走 AWS 东京） ---
 DOMAIN,play.google.com
