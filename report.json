@@ -1,0 +1,180 @@
+{
+  "updated_at_utc": "2027-01-02T20:11:33Z",
+  "updated_at_cst": "2027-01-03T04:11:33+08:00",
+  "counts": {
+    "candidates": 44,
+    "live_jp": 26,
+    "kept": 15,
+    "ultra_clean": 15,
+    "low_risk": 15,
+    "best_score": 2,
+    "whitelist_rules": 117
+  },
+  "nodes": [
+    {
+      "name": "🇯🇵 02%-极净 | KDDI | vpn718820171",
+      "ip": "210.239.247.25",
+      "ippure_score": 2,
+      "ippure_org": "KDDI Corporation",
+      "ippure_city": "Abashiri",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1564,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 02%-极净 | OpenComputerNe | vpn284450516",
+      "ip": "153.196.215.22",
+      "ippure_score": 2,
+      "ippure_org": "Open Computer Network",
+      "ippure_city": "Toyama",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1777,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 00%-极净 | SoftBank | vpn206780592",
+      "ip": "126.235.217.208",
+      "ippure_score": 0,
+      "ippure_org": "Japan Nation-wide Network of Softbank Corp.",
+      "ippure_city": "Tokyo",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1985,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 01%-极净 | KDDI | vpn156555613",
+      "ip": "106.156.229.156",
+      "ippure_score": 1,
+      "ippure_org": "KDDI CORPORATION",
+      "ippure_city": "Kiryū",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1922,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 02%-极净 | KCN-NetInterne | vpn558969953",
+      "ip": "220.153.220.188",
+      "ippure_score": 2,
+      "ippure_org": "KCN-Net, Internet Service Provider and Cable television Network, Higashiikoma, Nara,Japan",
+      "ippure_city": "Tenri",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1831,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 02%-极净 | KDDI | vpn749600006",
+      "ip": "113.153.162.102",
+      "ippure_score": 2,
+      "ippure_org": "DION (KDDI CORPORATION)",
+      "ippure_city": "Akashi",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1861,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 02%-极净 | ARTERIA | vpn672979847",
+      "ip": "133.175.119.68",
+      "ippure_score": 2,
+      "ippure_org": "ARTERIA Networks Corporation",
+      "ippure_city": "Tokyo",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1931,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 02%-极净 | SoftBank | vpn585941071",
+      "ip": "126.58.59.50",
+      "ippure_score": 2,
+      "ippure_org": "Japan Nation-wide Network of Softbank Corp.",
+      "ippure_city": "Takamatsu",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 2078,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 04%-极净 | KCN-NetInterne | vpn207435633",
+      "ip": "117.109.11.107",
+      "ippure_score": 4,
+      "ippure_org": "KCN-Net, Internet Service Provider",
+      "ippure_city": "Kashihara-shi",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1840,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 05%-极净 | SoftBank | vpn571931610",
+      "ip": "60.83.88.123",
+      "ippure_score": 5,
+      "ippure_org": "Japan Nation-wide Network of Softbank Corp.",
+      "ippure_city": "Honmachi",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1839,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 05%-极净 | KDDI | vpn228273615",
+      "ip": "175.131.69.138",
+      "ippure_score": 5,
+      "ippure_org": "KDDI CORPORATION",
+      "ippure_city": "Kyoto",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1863,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 06%-极净 | So-net | vpn532403382",
+      "ip": "118.238.109.156",
+      "ippure_score": 6,
+      "ippure_org": "So-net Service",
+      "ippure_city": "Toyota",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1912,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 08%-极净 | KDDI | vpn683493076",
+      "ip": "106.166.102.188",
+      "ippure_score": 8,
+      "ippure_org": "KDDI CORPORATION",
+      "ippure_city": "Niihama",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 1874,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 08%-极净 | KDDI | vpn867201879",
+      "ip": "119.105.64.95",
+      "ippure_score": 8,
+      "ippure_org": "DION (KDDI CORPORATION)",
+      "ippure_city": "Ube",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 2082,
+      "tier_tag": "极净"
+    },
+    {
+      "name": "🇯🇵 08%-极净 | Chubu | vpn291090802",
+      "ip": "118.104.178.171",
+      "ippure_score": 8,
+      "ippure_org": "Chubu Telecommunications Co.,Inc.",
+      "ippure_city": "Nagoya",
+      "ippure_residential": true,
+      "ippure_broadcast": false,
+      "rtt_ms": 2097,
+      "tier_tag": "极净"
+    }
+  ]
+}
